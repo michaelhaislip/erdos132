@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-windows.zip",
+    "file": "lean-4.24.0-windows.zip",
+    "sha256": "c2fcf1cba1089e526e184de2a6f6763a6e15596a2991f096dfacd4a6e3ce2cdd"
+  },
+  {
+    "url": "https://codeload.github.com/leanprover-community/mathlib4/zip/refs/tags/v4.24.0",
+    "file": "mathlib4-4.24.0.zip",
+    "sha256": "315d5ff65019fe69200d6d895d8e90337450cdbf3d86a600b587ffafca23f0a2"
+  }
+]

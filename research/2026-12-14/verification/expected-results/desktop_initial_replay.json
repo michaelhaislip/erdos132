@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32",
+  "seconds": 0.5520089000056032,
+  "results": [
+    {
+      "program": "verification/scripts/verify_split_regime132.py",
+      "exit_code": 0,
+      "stdout": "Exact power-map factorization, B1 factorization, both F1 branches,\nand the primitive-cube-root F2 branch verified by integer Laurent expansion.\n",
+      "stderr": ""
+    },
+    {
+      "program": "verification/scripts/verify_odd_pair132.py",
+      "exit_code": 0,
+      "stdout": "source 21, target index 3 A coefficients [4, 12, 1, -4] norm 27133\nsource 21, target index 6 A coefficients [16, -32, -3, 24, 0, -4] norm -15539\nsource 21, target index 9 A coefficients [-4, 20, 5, -20, 0, 4] norm -20439\nBoth real-cyclotomic identities, all three norms, and the S21 square identity verified.\n",
+      "stderr": ""
+    },
+    {
+      "program": "verification/scripts/verify_small_house132.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"target3_cases\": [\n    {\n      \"source_order\": 5,\n      \"norm\": 89,\n      \"square_root_floor\": 9,\n      \"conductors\": [\n        105\n      ],\n      \"degree\": 2\n    },\n    {\n      \"source_order\": 7,\n      \"norm\": 881,\n      \"square_root_floor\": 29,\n      \"conductors\": [\n        105\n      ],\n      \"degree\": 3\n    },\n    {\n      \"source_order\": 11,\n      \"norm\": 86329,\n      \"square_root_floor\": 293,\n      \"conductors\": [\n        33\n      ],\n      \"degree\": 5\n    },\n    {\n      \"source_order\": 13,\n      \"norm\": 854569,\n      \"square_root_floor\": 924,\n      \"conductors\": [\n        39\n      ],\n      \"degree\": 6\n    },\n    {\n      \"source_order\": 15,\n      \"norm\": 10561,\n      \"square_root_floor\": 102,\n      \"conductors\": [\n        105\n      ],\n      \"degree\": 4\n    },\n    {\n      \"source_order\": 21,\n      \"norm\": 1034881,\n      \"square_root_floor\": 1017,\n      \"conductors\": [\n        105\n      ],\n      \"degree\": 6\n    },\n    {\n      \"source_order\": 33,\n      \"norm\": 9936928321,\n      \"square_root_floor\": 99684,\n      \"conductors\": [\n        33\n      ],\n      \"degree\": 10\n    },\n    {\n      \"source_order\": 35,\n      \"norm\": 974711041921,\n      \"square_root_floor\": 987274,\n      \"conductors\": [\n        105\n      ],\n      \"degree\": 12\n    },\n    {\n      \"source_order\": 39,\n      \"norm\": 973717567681,\n      \"square_root_floor\": 986771,\n      \"conductors\": [\n        39\n      ],\n      \"degree\": 12\n    },\n    {\n      \"source_order\": 105,\n      \"norm\": 712568930808430743505921,\n      \"square_root_floor\": 844137980906,\n      \"conductors\": [\n        105\n      ],\n      \"degree\": 24\n    }\n  ],\n  \"target7_source7_index3_norm\": -91,\n  \"source_sign_check\": {\n    \"-1\": \"7/3\",\n    \"1\": \"10/3\"\n  },\n  \"arithmetic_paths\": [\n    \"multiplication matrix determinant\",\n    \"integer recurrence and divisor product\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "program": "verification/scripts/verify_candidate132.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"cores\": [\n    7,\n    11,\n    13,\n    21,\n    35\n  ],\n  \"target7_source21_norms\": [\n    27133,\n    -15539,\n    -20439\n  ],\n  \"manuscript_table\": \"agrees with exact checks\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

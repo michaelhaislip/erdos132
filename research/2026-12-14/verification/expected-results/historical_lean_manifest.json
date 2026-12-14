@@ -1,0 +1,8 @@
+{
+  "lean": "v4.24.0",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "source_sha256": "a2a1c4f6d8b73d1fec1492c105b3d64cb8b3a97b13350666cdef95b12e0b5558",
+  "exit_code": 0,
+  "stdout": "'OddAxis.powerMapFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OddAxis.powerMapBranches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OddAxis.oddExponentSquareOne' depends on axioms: [propext]\n'OddAxis.antisymmetricInjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OddAxis.compatibilityBranches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OddAxis.twoPowerEquationsBranches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OddAxis.squareHasEvenValuation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OddAxis.oddValuationObstructsSquare' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": ""
+}

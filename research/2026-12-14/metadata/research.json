@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "release": "rc2-review",
+  "title": "Old chord lengths seen from an axis of an odd regular polygon",
+  "authoritativeArtifact": "paper/manuscript.tex",
+  "claims": [
+    {
+      "id": "OP-ARITH",
+      "locator": "Theorem 1.1",
+      "assumptions": "m odd; x,z in mu_m; z!=1; F_m=Q(zeta_m+zeta_m^-1). C_x=x+x^-1.",
+      "statement": "C_x^2+4-4C_z is square in F_m iff z=x^±1, or (3|m and z=x^±2), or (ord(x)=3 and ord(z)=7). Alternatives may overlap.",
+      "evidenceType": "conventional proof with external classification and exact arithmetic",
+      "dependencies": [
+        "OP-EXTERNAL",
+        "OP-CONDUCTOR",
+        "OP-NORMS"
+      ]
+    },
+    {
+      "id": "OP-GEOM",
+      "locator": "Theorem 1.2",
+      "assumptions": "m>=5 odd; old lengths are distinct nonzero polygon chords; vertices on unit circle.",
+      "statement": "On an axis r!=1 matches at most two old lengths. Exactly two iff 3|m and r=-(y+y^-1), y in mu_m of order neither1 nor3; there are (m-3)/2 such points per axis when 3|m and none otherwise. Every noncentral nonvertex point in the plane creates at least L_m=(m-3)/2 if3|m, otherwise(m-1)/2; bounds attained; center creates one.",
+      "evidenceType": "conventional proof",
+      "dependencies": [
+        "OP-ARITH"
+      ]
+    },
+    {
+      "id": "OP-CORE",
+      "locator": "Corollary 1.3",
+      "assumptions": "Regular odd m-gon m>=5 plus t distinct nonvertices; 1<=t<=m-5 if3|m, otherwise1<=t<=m-3.",
+      "statement": "At least two distinct lengths occur on at most n=m+t unordered pairs. This range is sufficient, not asserted optimal.",
+      "evidenceType": "conventional counting deduction",
+      "dependencies": [
+        "OP-GEOM"
+      ]
+    },
+    {
+      "id": "OP-EXTERNAL",
+      "locator": "Section 2",
+      "assumptions": "Pinned arXiv2510.20435v1, Thm4.4/Table1, Thm1.1 parameter families, Lemma2.3/Prop2.7: cyclotomic algebraic integer; squared house<5.01; M<13/4. Application proves squared house<4 and M<=3.",
+      "statement": "External exhaustive small-cyclotomic classification used as established prior mathematics. Final Crelle source not compared.",
+      "evidenceType": "external published/preprint dependency",
+      "dependencies": []
+    },
+    {
+      "id": "OP-CONDUCTOR",
+      "locator": "Relative relation lemma",
+      "assumptions": "Odd cyclotomic ambient fields; minimal four-term relation with coefficients in E_h.",
+      "statement": "For the application H=lcm(3,h), the minimal relation confines x to mu_H and phase eta to mu_(2H), hence r and sqrt(A) to E_H. Not formalized.",
+      "evidenceType": "conventional proof",
+      "dependencies": []
+    },
+    {
+      "id": "OP-NORMS",
+      "locator": "Exact norm table",
+      "assumptions": "Conductor reduction proved; odd valuations outside H persist only using unramifiedness.",
+      "statement": "Fourteen exact norms, identities and finite divisor lists corroborate the reduced proof.",
+      "evidenceType": "exact computation",
+      "dependencies": [
+        "OP-CONDUCTOR"
+      ]
+    },
+    {
+      "id": "OP-LEAN",
+      "locator": "proofs/formal/Critical.lean",
+      "assumptions": "Explicit algebraic and valuation hypotheses, as specified in the source.",
+      "statement": "Eight general interfaces recompiled on14 December2026 with pinned Lean4.24/mathlib. Cyclotomic instantiations, conductor lemma and main theorems are not formalized. Existing dependency cache reused.",
+      "evidenceType": "partial formal verification",
+      "dependencies": []
+    }
+  ],
+  "humanPeerReviewed": false,
+  "noveltyEstablished": false,
+  "wholeTheoremFormalized": false
+}

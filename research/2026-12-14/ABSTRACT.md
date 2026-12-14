@@ -1,0 +1,3 @@
+# Old chord lengths seen from an axis of an odd regular polygon
+
+For an odd regular m-gon, m>=5, a nonvertex point on a symmetry axis matches at most two distinct old chord lengths. Two occur exactly when 3 divides m at r=-(y+y^-1), y in mu_m of order neither1 nor3, with (m-3)/2 such points per axis when3|m and none otherwise. An explicit arithmetic square classification yields sharp new-distance bounds and a restricted distance-multiplicity consequence. The proof specializes an external small-cyclotomic classification; fourteen exact norms and eight partial Lean interfaces support, but do not formally prove, the complete theorem. Priority, the final external-source comparison and independent human review remain unresolved.

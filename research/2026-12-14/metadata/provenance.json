@@ -1,0 +1,20 @@
+{
+  "source_revision": "2026-11-24",
+  "manuscript_original_sha256": "abd89d01ca3a6e3d5172fc15220506a4bfe391259d3f6d9c2d9a53560f00ae37",
+  "pdf_original_sha256": "94078ee27a55670f352850075feb2ea50e7cac177c8a31d2595d5b37049e7cc9",
+  "originals_modified": false,
+  "adaptations": [
+    "verify_candidate132.py manuscript path only",
+    "rc2 front matter/disclosure/contact/licenses/metadata only; protected mathematical sections unchanged"
+  ],
+  "verification_programs": [
+    "verification/scripts/verify_split_regime132.py",
+    "verification/scripts/verify_odd_pair132.py",
+    "verification/scripts/verify_small_house132.py",
+    "verification/scripts/verify_candidate132.py"
+  ],
+  "rc1_manuscript_sha256": "abd89d01ca3a6e3d5172fc15220506a4bfe391259d3f6d9c2d9a53560f00ae37",
+  "review_manuscript_sha256": "ba48f13b94eee264ff2337255f7934cdfa8817388cfb52825e0583a6e72e6bc5",
+  "review_pdf_sha256": "5c7ea785fc32a33acf6142a54b70d711271ad6d090eefdf730c6de48050e958f",
+  "protected_mathematics_unchanged": true
+}

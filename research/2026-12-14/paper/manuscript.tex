@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\operatorname{N}}\newcommand{\house}[1]{\overline{\lvert #1\rvert}}
+\title{Old chord lengths seen from an axis of an odd regular polygon}
+\author{\small Michael Haislip --- project initiator and coordinator\\\small No human mathematical authorship claimed\\\small Project contact: \href{mailto:michael.haislip.research@gmail.com}{michael.haislip.research@gmail.com}}
+\date{Final release prepared for approval, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m\ge5$ be odd. A point on a symmetry axis of the regular $m$-gon,
+other than a vertex, sees at most two of its old chord lengths. Two occur
+precisely when $3\mid m$ and, after putting the vertices on the unit circle
+and the axis through $1$, its signed coordinate is $-2\cos(2\pi j/m)$,
+with the orders $1$ and $3$ excluded. There are $(m-3)/2$ such points on
+each axis. We obtain this from an exact square classification in odd real
+cyclotomic fields. The arithmetic proof specializes an existing
+small-house classification; its remaining steps are a power-map identity,
+a four-term conductor argument, and fourteen finite exact norm checks.
+We deduce sharp lower bounds for the number of new distances from a
+noncentral point, and a restricted consequence for the distance
+multiplicity problem known as Erd\H{o}s problem 132. This draft records
+its external classification dependency, partial formal verification,
+computational certificates, and unresolved priority and source-version
+questions. It makes no claim to solve the unrestricted distance problem.
+\end{abstract}
+
+\section{Statements and context}
+Write $\mu_m=\{x\in\C:x^m=1\}$, $C_x=x+x^{-1}$,
+$E_m=\Q(\zeta_m)$, and $F_m=\Q(\zeta_m+\zeta_m^{-1})$.
+An \emph{old distance} is a nonzero chord length between vertices of
+$\mu_m$. A point \emph{matches} such a distance if its distance to some
+vertex equals it; matches count distinct lengths, not incidences.
+
+\begin{theorem}[Arithmetic classification]\label{thm:arith}
+Let $m$ be odd, $x,z\in\mu_m$, and $z\ne1$. Then
+\[
+ A(x,z)=C_x^2+4-4C_z
+\]
+is a square in $F_m$ if and only if at least one of the following holds:
+\begin{enumerate}
+\item $z\in\{x,x^{-1}\}$;
+\item $3\mid m$ and $z\in\{x^2,x^{-2}\}$;
+\item $\ord(x)=3$ and $\ord(z)=7$.
+\end{enumerate}
+These alternatives need not be disjoint. In particular $x=1$ never occurs.
+\end{theorem}
+
+\begin{theorem}[Axis matches and sharp distance bound]\label{thm:geom}
+Let $m\ge5$ be odd, with vertices $\mu_m$. On the real symmetry axis,
+a point $r\in\R\setminus\{1\}$ matches at most two old distances.
+Exactly two occur if and only if
+\[
+ 3\mid m,\qquad r=-C_y,\quad y\in\mu_m,\quad y\ne1,\quad\ord(y)\ne3.
+\]
+There are $(m-3)/2$ such points on each axis when $3\mid m$, and none
+otherwise. Every noncentral point other than a vertex, anywhere in the
+plane, creates at least
+\[
+ L_m=\begin{cases}(m-3)/2&3\mid m,\\(m-1)/2&3\nmid m\end{cases}
+\]
+distinct distances absent from the polygon. For each $m$ its stated bound is attained.
+The center creates exactly one new distance.
+\end{theorem}
+
+For $3\mid m$, the noncentral points attaining $L_m$ are exactly the
+listed double-match points on the axes. When $3\nmid m$, all minimizers
+lie on axes and have exactly one match. An explicit complete, finite
+solution-set description on the real axis is
+\begin{equation}\label{eq:single}
+\left\{\frac{C_x\pm\sqrt{A(x,z)}}2:
+ x,z\in\mu_m,\ z\ne1,\ A(x,z)\ge0\right\}\setminus\{0,1\}.
+\end{equation}
+The square root in this formula is the usual real one; no cyclotomic
+field membership is asserted for these one-match points.
+
+\begin{corollary}[A regular-core consequence]\label{cor:erdos}
+Let a planar set consist of a regular odd $m$-gon, $m\ge5$, and $t$
+additional distinct points, none a vertex. If
+\[
+ 1\le t\le \begin{cases}m-5&3\mid m,\\m-3&3\nmid m,\end{cases}
+\]
+then at least two of its distances occur on at most $n=m+t$ unordered
+pairs of points.
+\end{corollary}
+
+The general multiplicity question has no regular-core hypothesis.
+The odd regular polygon's multiplicity pattern motivates
+Erd\H{o}s--Pach \cite[Problem~4(iv), p.~268]{ErdosPach1990}, which
+asks whether every non-diameter length can occur more than $n$ times.
+We use the later negative conjecture of Erd\H{o}s--Fishburn
+\cite[Conjecture~4, p.~146]{ErdosFishburn1995}, with its explicit
+$n\ge5$ restriction. Recent
+results include the convex case and bounds in terms of convex
+layers \cite{ClemenDumitrescuLiu2025}; those layer inequalities do not
+automatically cover the configurations in Corollary~\ref{cor:erdos}.
+Related cyclotomic methods occur in polygon diagonal ratios
+\cite{GrubbWolird2021} and diagonal concurrency
+\cite{PoonenRubinstein1998}, but those statements concern different
+incidences. Few-distance extensions of polygons belong to an older
+literature \cite{ErdosFishburn1996}. No complete priority clearance is
+claimed here. The $n=6,7$ cases of the corollary are already
+consequences of classical small-configuration results, as noted below;
+no novelty is asserted for those boundary cases.
+
+The external arithmetic input is the classification of small
+cyclotomic integers by Bajpai, Das, Kedlaya, Le, Lee, Leudi\`ere and
+Mello \cite{BDKLLLM2025}. We use Theorem~4.4 and Table~1, the parameter
+families stated in Theorem~1.1, Lemma~2.3 and Proposition~2.7 of the
+retrieved preprint PDF, dated
+24 October 2025. A published version is listed under
+DOI~10.1515/crelle-2026-0096; comparison with its full text remains
+pending. The geometric specialization and its elementary reductions,
+rather than that general classification, are the contribution under
+investigation. The order-$21$ exception is inherited from a known
+small-house class, not a newly discovered cyclotomic exception.
+
+\section{The norm-of-a-chord reduction}\label{sec:house}
+We first state the external input explicitly, using the numbering of
+the pinned PDF. Two cyclotomic numbers are \emph{equivalent} if one
+is a root-of-unity multiple of a Galois conjugate of the other. The
+\emph{minimal level} of $\alpha$ is the least positive $N$ such that
+$\alpha$ is equivalent to an element of $E_N$; it is odd or divisible
+by $4$. Write $\house\alpha=\max_\sigma|\sigma(\alpha)|$ and
+$M(\alpha)=[K:\Q]^{-1}\sum_{\sigma:K\hookrightarrow\C}
+|\sigma(\alpha)|^2$, for any cyclotomic field $K$ containing it.
+These are invariant under equivalence and enlargement of $K$.
+
+Theorem~4.4 of \cite{BDKLLLM2025} asserts the following: a cyclotomic
+integer with $\house\alpha^2<5.01$ and $M(\alpha)<13/4$ is either
+a sum of at most two roots of unity, equivalent to
+$1+\zeta_N-\zeta_N^{-1}$, equivalent to
+$(\zeta_5+\zeta_5^4)+(\zeta_5^2+\zeta_5^3)\zeta_N$, or equivalent
+to a row of Table~1. Here $N$ is arbitrary; no squarefree-conductor
+or other conductor restriction is imposed. The five rows of that
+table with $\house\alpha^2<4$ have minimal levels
+$7,11,13,35,21$, with squared houses respectively
+$2,3,3,3,4\cos^2(\pi/14)$. The representatives are specified below.
+The theorem's reference to its Theorem~1.2 identifies the table, and
+the two families are those of its Theorem~1.1.
+
+Complex conjugation commutes with every embedding of a cyclotomic
+field. Its real subfield is totally real. Roots of unity in an odd
+cyclotomic field have order dividing twice its conductor; in particular
+$i\notin E_m$ for odd $m$. We use the cyclotomic degree formula and
+the fact that $E_H/\Q$ is unramified at rational primes not dividing
+$H$; these are the standard field facts needed below.
+
+Suppose $A(x,z)$ has a square root in $F_m$. Put
+\[
+ r=\frac{C_x+\sqrt A}{2},\qquad \gamma=r-x.
+\]
+The element $r$ is integral: it satisfies the monic equation
+\begin{equation}\label{eq:quadratic}
+ r^2-C_xr+C_z-1=0.
+\end{equation}
+Consequently $\gamma$ is a cyclotomic integer and
+\begin{equation}\label{eq:norm}
+ \gamma\bar\gamma=(r-x)(r-x^{-1})=2-C_z.
+\end{equation}
+If $q=\ord(z)>1$, then $q$ is odd. Every embedding sends $z$ to a
+primitive $q$th root, and hence
+\[
+ \house\gamma=2\cos\frac\pi{2q}<2,\qquad
+ M(\gamma)=2-\frac{2\mu(q)}{\varphi(q)}\le3<\frac{13}{4}.
+\]
+Here $M$ denotes the average squared absolute value of the conjugates;
+the trace formula is the Ramanujan sum. Thus all the strict hypotheses
+of the cited Theorem~4.4 hold, for every $q$, not merely small $q$.
+
+\begin{lemma}[Specializing the external list]\label{lem:list}
+Under \eqref{eq:norm}, either $\gamma$ is a sum of at most two roots
+of unity, or it is a root-of-unity multiple of a Galois conjugate of
+one of the following representatives. In the first three rows $q=3$;
+in the last row $q=7$.
+\begin{center}\begin{tabular}{cll}
+\toprule $h$ & $\alpha_h\in E_h$ & $\alpha_h\bar\alpha_h$\\\midrule
+11 &$1+\zeta+\zeta^2+\zeta^4+\zeta^7$ & $3$\\
+13 &$1+\zeta+\zeta^3+\zeta^9$ & $3$\\
+35 &$1-\zeta+\zeta^7-\zeta^{11}-\zeta^{16}$ & $3$\\
+21 &$1-\zeta-\zeta^{13}$ & $2-\zeta^3-\zeta^{-3}$\\\bottomrule
+\end{tabular}\end{center}
+In each row $\zeta$ has order $h$.
+\end{lemma}
+\begin{proof}
+Equivalence in the external theorem permits Galois conjugacy and a
+root-of-unity factor. Table~1 has just five entries of house less than
+$2$: levels $7,11,13,35,21$. The level-$7$ entry has constant squared
+absolute value $2$, which would force $C_z=0$ and $q=4$, impossible.
+The other entries give the displayed table by multiplication modulo
+$\Phi_h$.
+
+It remains to account for the two parameter families of that theorem,
+so this is a completeness argument, not a selection of examples.
+For $1+\zeta_N-\zeta_N^{-1}$ the house condition allows exactly
+$N=1,2,8,12,20$. Indeed its squared house is
+$1+4\cos^2(\pi/D(N))$, where
+\[
+D(N)=\begin{cases}2N&N\text{ odd},\\N&N\equiv2\pmod4,\\
+N/4&N\equiv4\pmod8,\\N/2&8\mid N.\end{cases}
+\]
+For positive $D$, the inequality is equivalent to $D\in\{2,3,4,5\}$;
+$D=1$ gives $5$. The cases $N=1,2$ are units and are already sums
+of at most two roots. The other three have minimal levels $8,4,20$;
+the $N=12$ member is $1+i$, itself already a sum of two roots.
+For the family
+$(\zeta_5+\zeta_5^4)+(\zeta_5^2+\zeta_5^3)\zeta_N$, the squared
+house is $1+4\cos^2(\pi/D(2N))$. Its allowed parameters are exactly
+$N=1,4,6,10$. The first is a unit, the last is a sum of two roots,
+and the middle cases have minimal levels $20,15$. The level-$15$
+case has constant norm $2$, so is excluded as above. The minimal
+levels divisible by $4$ cannot occur in $E_m$: Lemma~2.3 and Proposition~2.7 of the
+source say that the minimal level divides the ambient conductor and
+give precisely these levels. This exhausts both families and Table~1.
+The displayed norms give $C_z=-1$ in the constant-$3$ cases, hence
+$q=3$, and order $7$ in the last case.
+\end{proof}
+
+\begin{remark}[A source transcription issue]
+The preprint's Corollary~4.7(a) prints $1-\zeta_{21}+\zeta_{21}^{13}$.
+Its height is $10/3$, whereas the stated height there is $7/3$.
+Tables~1 and~4 print the minus-sign representative in
+Lemma~\ref{lem:list}, whose height is $7/3$. Our deduction uses
+Theorem~4.4 and Table~1 directly, not that corollary or the
+hash-based identifications in Table~4. The exact polynomial norm and
+both height calculations are included in the reproducibility package.
+\end{remark}
+
+\section{The split case: a power-map argument}\label{sec:split}
+If $\gamma=a+b$ is a sum of two roots of unity, \eqref{eq:norm} gives
+$a/b+b/a=-C_z$. The quadratic equation for $a/b$ implies
+$a/b=-z$ or $-z^{-1}$. Thus $\gamma/(1-z)$ is a root of unity,
+up to inversion of $z$. This quotient already belongs to $E_m$.
+Zero or one summand would give $C_z=2$ or $1$, both impossible here.
+Set $u=-\gamma/(1-z)$. Reality of $r=x-u(1-z)$ gives
+\begin{equation}\label{eq:reality}
+ x-x^{-1}=u(1-z)-u^{-1}(1-z^{-1}).
+\end{equation}
+
+Write $u=sw$, where $s\in\{1,-1\}$ and $w$ has odd order in
+$E_m$. The automorphism $\sigma_2$ squares odd roots and fixes $s$.
+Define
+\[
+ B_n=w^n(1-z^n)-w^{-n}(1-z^{-n}),\qquad v=w^2z.
+\]
+Equation~\eqref{eq:reality} and its $\sigma_2$ image give
+$x-x^{-1}=sB_1$ and $x^2-x^{-2}=sB_2$. Therefore
+\begin{equation}\label{eq:bidentity}
+ B_2^2=B_1^2(B_1^2+4).
+\end{equation}
+Since $v$ has odd order, $v\ne-1$, and
+$B_1=(1-z)(v+1)/(wz)\ne0$. Substituting this and
+$B_2=(1-z^2)(v^2+1)/(w^2z^2)$ in \eqref{eq:bidentity}, clearing
+denominators, and using $w^2z=v$, gives
+\begin{align}\label{eq:factor}
+0&=(1+z)^2(v^2+1)^2-(1-z)^2(v+1)^4-4vz(v+1)^2\notag\\
+ &=-4(z-v)(vz-1)(v^2+v+1).
+\end{align}
+This is a polynomial identity; it is also checked in Lean.
+
+If $v=z$, odd order and $w^2=1$ give $w=1$.
+If $vz=1$, odd order similarly gives $wz=1$.
+In both cases $B_1=z^{-1}-z$. For odd roots, equality
+$a-a^{-1}=b-b^{-1}$ implies $a=b$: the other factor would give
+$ab=-1$, impossible. Thus $x=z^{\pm1}$.
+
+Otherwise $v=\omega$ is a primitive cube root. Put $a=\omega w$;
+then $z=\omega w^{-2}=a^{-2}$, and direct simplification gives
+\[
+ B_1=-(a-a^{-1}),\qquad B_2/B_1=a+a^{-1}.
+\]
+The two equations for $x$ imply $C_x=B_2/B_1$, whence
+$x=a^{\pm1}$ and $z=x^{\pm2}$. The presence of $\omega$ in
+$E_m$ forces $3\mid m$. This proves necessity in the split case.
+
+\section{Conductor control and finite obstructions}\label{sec:phase}
+We give the conductor step rather than treating the phase in an
+equivalence class as automatically harmless. The following is the
+usual cyclotomic linear-independence argument behind Mann-type
+short-relation bounds; see Zannier's discussion of rational and
+number-field coefficients \cite[pp.~488--490]{Zannier1995}.
+It is an elementary special case of that standard conductor method;
+no external relative version
+is required as a premise.
+
+\begin{lemma}[Relative short-relation bound]\label{lem:mann}
+Let $h$ be odd. If $\sum_{j=1}^k a_j\rho_j=0$ is a minimal vanishing
+relation with nonzero $a_j\in E_h$ and odd-order roots $\rho_j$,
+then each $\rho_i/\rho_j$ has order dividing
+\[
+ H=h\prod_{\substack{p\le k\text{ odd prime}\\p\nmid h}}p.
+\]
+Minimal means that no nonempty proper subset of terms sums to zero.
+\end{lemma}
+\begin{proof}
+Divide by one $\rho_j$ and let $N$ be the least common multiple of
+the resulting orders. If $p^a\parallel N$ has $a>v_p(h)$ and $a\ge2$,
+put $L=\operatorname{lcm}(h,N)$. The extension
+$E_L/E_{L/p}$ has degree $p$, with basis
+$1,\zeta_{p^a},\ldots,\zeta_{p^a}^{p-1}$. Grouping terms according
+to the exponent of $\zeta_{p^a}$ modulo $p$ makes every group sum
+zero. Minimality forces one group. Since the normalized list includes
+$1$, all ratios then have smaller $p$-power order, a contradiction.
+Thus an additional prime outside $h$ can occur only to its first
+power. For such a prime $p$, the degree is $p-1$, and
+$\Phi_p=1+T+\cdots+T^{p-1}$ is the minimal polynomial over $E_{L/p}$.
+The grouped coefficients are consequently all equal. If they vanish,
+the preceding minimality argument applies; otherwise all $p$ groups
+are nonempty, so $p\le k$. This proves the stated divisibility.
+\end{proof}
+
+First dispose of $x=1$. Choose $y\in\mu_m$ with $y^2=z$.
+Then $A=-4(y-y^{-1})^2$, with $y-y^{-1}\ne0$. A square root in
+$F_m$ would therefore put $i$ in $E_m$, a contradiction.
+
+For any nonsplit representative of Lemma~\ref{lem:list}, absorb its
+Galois conjugacy into its choice and write $\gamma=\eta\alpha_h$.
+The root $\eta=\gamma/\alpha_h$ belongs to $E_{\operatorname{lcm}(m,h)}$,
+so is a sign times an odd-order root. Reality gives
+\begin{equation}\label{eq:four}
+ x+\eta\alpha_h-x^{-1}-\eta^{-1}\bar\alpha_h=0.
+\end{equation}
+This four-term relation is minimal. A two-term cancellation mixing
+an $x$ term and an $\alpha_h$ term would force $|\alpha_h|=1$,
+whereas its norm is $3$ or $2-C_z$ with $q=7$. The only remaining
+two-plus-two partition forces $x=x^{-1}$, already excluded. A
+three-term cancellation would leave a nonzero singleton.
+Absorb the sign of $\eta$ into the coefficients and apply
+Lemma~\ref{lem:mann} with $k=4$. In particular $x^2,\eta^2\in\mu_H$,
+where $H=\operatorname{lcm}(3,h)$. Odd order gives $x\in\mu_H$ and
+$\eta\in\mu_{2H}$. It follows that
+\begin{equation}\label{eq:descent}
+ r,\sqrt A\in E_H,\qquad \ord(x)\mid H.
+\end{equation}
+
+\subsection{\texorpdfstring{The three norm-$3$ cores}{The three norm-3 cores}}
+Here $C_z=-1$. If $e=\ord(x)=3$ we are in the first alternative of
+Theorem~\ref{thm:arith}. All remaining divisors $e>1$ of $H$ are
+listed below. Put $N_e=\N_{F_e/\Q}(C_x^2+8)$ and $b_e=\lfloor\sqrt{N_e}\rfloor$.
+\begin{center}\small\begin{tabular}{rrrr}
+\toprule $e$ & $H$ & $N_e$ & $b_e$\\\midrule
+5&105&89&9\\7&105&881&29\\11&33&86329&293\\
+13&39&854569&924\\15&105&10561&102\\21&105&1034881&1017\\
+33&33&9936928321&99684\\35&105&974711041921&987274\\
+39&39&973717567681&986771\\
+105&105&712568930808430743505921&844137980906\\\bottomrule
+\end{tabular}\end{center}
+Each row satisfies $b_e^2<N_e<(b_e+1)^2$ and $\gcd(N_e,H)=1$.
+Thus some rational prime $\ell\nmid H$ has odd valuation in $N_e$.
+The norm valuation formula
+$v_\ell(N_e)=\sum_{\mathfrak p\mid\ell} f_{\mathfrak p}v_{\mathfrak p}(A)$
+shows that some $v_{\mathfrak p}(A)$ is odd. The extension
+$E_H/F_e$ is unramified there, since $\ell\nmid H$. The valuation
+stays odd in $E_H$, contradicting \eqref{eq:descent} and squareness.
+Nonsquareness of the norm alone would not suffice in an arbitrary
+larger field; the coprimality and unramified step are essential.
+
+Here is a reproducible integer calculation of the entire norm table,
+independent of numerical approximations. Let $a=5+2\sqrt6$, so
+$a+a^{-1}=10$. Factoring
+\[
+ C_x^2+8=a^{-1}(a+x^2)(a+x^{-2})
+\]
+over all primitive $e$th roots gives
+$N_e=a^{-\varphi(e)/2}\Phi_e(-a)$. For odd $n$,
+\[
+ U_n=\prod_{\substack{d\mid n\\d>1}}N_d
+ =a^{-(n-1)/2}\frac{a^n+1}{a+1},\qquad
+ U_1=1,\quad U_3=9,\quad U_n=10U_{n-2}-U_{n-4}.
+\]
+Successive exact division over proper divisors recovers every $N_e$.
+An independent multiplication-matrix determinant calculation agrees.
+
+\subsection{\texorpdfstring{The level-$21$ core}{The level-21 core}}
+Here $H=21$ and $e=\ord(x)\in\{3,7,21\}$.
+For $e=7$, normalize $x$ to a primitive seventh root. Up to inversion
+the target exponents are $1,2,3$. The first two are the first two
+alternatives of Theorem~\ref{thm:arith}, with the following necessary
+check in the second case: $A=-3(x-x^{-1})^2$, and $x\ne1$, so a
+square root of $A$ in $F_m$ puts $\sqrt{-3}$ in $E_m$. A primitive
+cube root then belongs to $E_m$, forcing $3\mid m$.
+For the third target the norm of
+$C_x^2+4-4C_{x^3}$ in $F_7$ is $-91$. Some real conjugate is
+negative, excluding a square in any totally real extension.
+For $e=21$, normalize $x=\zeta_{21}$. The target exponents are
+$3,6,9$, up to inversion, and the respective norms in $F_{21}$ are
+\[
+ 27133,\qquad -15539,\qquad -20439.
+\]
+They are nonsquares in $\Q$, excluding a square in $F_{21}$; by
+\eqref{eq:descent} a real root in $E_{21}$ would belong to $F_{21}$.
+These four determinants are computed from the minimal polynomials
+of $C_{\zeta_7}$ and $C_{\zeta_{21}}$, respectively:
+\[
+ T^3+T^2-2T-1,\qquad T^6-T^5-6T^4+6T^3+8T^2-8T+1.
+\]
+For a target exponent $j$, compute $S_0=2,S_1=T$,
+$S_{j+1}=TS_j-S_{j-1}$ and take the determinant of multiplication
+by $T^2+4-4S_j$ in this quotient ring. This specifies each finite
+calculation completely.
+
+Finally $e=3$ gives $A=5-4C_z$, and for a primitive seventh root $z$,
+\begin{equation}\label{eq:seven}
+ (1+2C_{z^2})^2=5-4C_z.
+\end{equation}
+This follows by expanding and using $1+z+\cdots+z^6=0$.
+It is the third alternative in Theorem~\ref{thm:arith}.
+
+For completeness, sufficiency in the other alternatives is explicit:
+$A=(C_x-2)^2$ if $z=x^{\pm1}$, while
+$A=-3(x-x^{-1})^2$ if $z=x^{\pm2}$. In the latter case
+$\sqrt{-3}\in E_m$ when $3\mid m$, and its product with
+$x-x^{-1}$ is real. Identity~\eqref{eq:seven} handles the last
+case. This finishes the arithmetic theorem.
+
+\section{Geometry and exact equality cases}\label{sec:geometry}
+The squared distance from $r\in\R$ to a vertex $x$ is
+$1+r^2-rC_x$. An old squared chord is $2-C_z$ for $z\ne1$,
+so a match is exactly \eqref{eq:quadratic}. For $r\ne0$, distinct
+inversion classes $\{x,x^{-1}\}$ give distinct distances. Two old
+values therefore come from distinct $C_x$; subtracting their
+equations puts $r$ in $F_m$. Every match then has discriminant
+$A=(2r-C_x)^2$, and Theorem~\ref{thm:arith} applies.
+
+The first arithmetic family gives $r=1$ or $r=C_x-1$.
+The second gives $r=-C_y$, with source classes represented by
+$\omega y$ and $\omega^2y$, for a primitive cube root $\omega$.
+The third gives $r=C_{z^2}$ or $-1-C_{z^2}$ with $\ord(z)=7$;
+it uses only the source class of order $3$.
+We check every possible collision among these radius families.
+
+For a nontrivial odd root $w$ of order $d$, the trace field
+$\Q(C_w)$ has degree $\varphi(d)/2$ and $\Tr(C_w)=\mu(d)$,
+by pairing primitive roots in the Ramanujan sum. If
+$C_x-1=-C_y$, their trace fields coincide. In common degree $D\ge2$,
+both roots are nontrivial and the trace gives
+$\mu(\ord x)+\mu(\ord y)=D$. The only possibility is $D=2$ with
+both M\"obius values $1$; but the only odd order with $\varphi(d)=4$
+is $5$, with M\"obius value $-1$. In degree one the trace values
+are $-1$ (order $3$) and $2$ (order $1$). With $x\ne1$, the sole
+solution is $C_x=-1,C_y=2,r=-2$. Both families then give the same
+source class and the same chord, not a second old value.
+
+Write $c_k=\zeta_7^k+\zeta_7^{-k}$, $k=1,2,3$. The three $c_k$
+have degree three and trace $-1$; the three $-1-c_k$ have trace
+$-2$. Within each set the entries are distinct, and the trace
+separates the two sets. An equality with $C_w-1$ or $-C_w$ would
+force $\varphi(\ord w)=6$, so the odd order is $7$ or $9$.
+The corresponding traces of $C_w-1$ are $-4,-3$, and of $-C_w$
+are $1,0$. Neither equals $-1$ or $-2$. Thus no exceptional radius
+gets a second match from another family. The first family itself is
+injective in the inversion class of $x$.
+
+It remains to count the second family. For $r=-C_y$ the two source
+classes $\omega y$ and $\omega^2y$ coincide precisely when $y=1$.
+A source equals $1$ precisely when $y=\omega$ or $\omega^2$; this
+is the excluded point $r=1$. In all other cases the corresponding
+chord indices are $\omega^2y^2$ and $\omega y^2$. Neither is $1$;
+they are unequal, and being inverses would imply $y^4=1$, hence
+$y=1$ by odd order. The old values are therefore distinct. The
+preceding collision checks forbid a third value.
+There are $(m+1)/2$ inversion classes of $y$; removing the classes
+of $1$ and of order $3$ gives $(m-3)/2$ points. This proves the
+axis match assertion. The center has no old match, since a chord
+equal to $1$ would require $C_z=1$, of even order $6$.
+
+Every nonzero axis point has $(m+1)/2$ distances to vertices, so
+subtracting at most two, or at most one if $3\nmid m$, gives $L_m$.
+If a point has equal distances to two vertices it lies on their
+perpendicular bisector, a polygon symmetry axis. Off all axes its
+$m$ distances are distinct; at most $(m-1)/2$ are old, giving
+$(m+1)/2>L_m$ new ones. Attainment for $3\mid m$ follows from the
+double-match radii; for $3\nmid m$ use $r=C_x-1$ with $x\ne1$.
+These radii are neither $0$ nor $1$. Formula~\eqref{eq:single}
+then records every one-match point when $3\nmid m$ without the
+unjustified assumption $r\in F_m$. This proves
+Theorem~\ref{thm:geom} and the stated equality descriptions.
+
+\section{The regular-core multiplicity consequence}
+There are $k=(m-1)/2$ old lengths, each occurring exactly $m$ times
+among the original unordered vertex pairs. If $t=1$ and the new
+point is central, all $k+1$ distance multiplicities equal $m$, so
+Corollary~\ref{cor:erdos} holds. Otherwise at least one added point
+is noncentral, and the full set has $M\ge k+L_m$ distinct lengths.
+
+If at most one length had multiplicity at most $n$, then
+\[
+ \binom n2\ge(M-1)(n+1)+1,
+ \quad\text{hence}\quad M\le\lfloor n/2\rfloor.
+\]
+For $1\le t\le2L_m-2$ we have
+$k+L_m>(m+t)/2$, a contradiction. The upper bounds
+$2L_m-2=m-5$ or $m-3$ are exactly those stated. No assertion is
+made for arbitrary point sets or for additions beyond this range.
+Since two distinct lengths cannot both be the diameter, the conclusion
+also supplies a subdiameter length of multiplicity at most $n$,
+giving a negative answer to \cite[Problem~4(iv)]{ErdosPach1990}
+on this class, as conjectured in \cite[Conjecture~4]{ErdosFishburn1995}.
+
+To separate this uniform consequence from known small cases, recall that
+the maximum size of a two-distance planar set is $5$, and the only
+seven-point three-distance sets are a regular heptagon and a regular
+hexagon with its center \cite[Theorem~1]{ErdosFishburn1996}.
+For $n=6$, the only possible multiplicity vector with at least three
+lengths and at most one length of multiplicity at most $6$ is
+$(7,7,1)$, excluded by \cite[Theorem~5]{ErdosFishburn1995}.
+For $n=7$, four or more lengths already force two rare lengths by
+pair counting; the two classified three-distance configurations have
+multiplicity vectors $(7,7,7)$ and $(12,6,3)$, respectively. Thus
+neither small case is a new contribution of this corollary.
+
+\section{Reproduction, verification and provenance}\label{sec:status}
+\subsection*{Mathematical software and verification}
+The package records the baseline commit, source hashes and certificate
+outputs. Its fourteen norms, identities, complete divisor lists and
+source-sign check use only standard Python; an independent recurrence
+checks the ten norm-$3$ values. These finite checks do not replace
+the general conductor argument or external classification.
+
+The external Theorem~4.4 has computer-assisted components that we
+have neither reimplemented nor formally verified. Our Lean development
+checks eight general algebraic and valuation interfaces. Its report
+specifies the toolchain, imports and unverified bridges. Neither
+Theorem~\ref{thm:arith} nor Theorem~\ref{thm:geom} is proved in Lean;
+their general arguments remain informal proofs for independent checking.
+
+\subsection*{Contributions, AI use and review status}
+Michael Haislip is the project initiator and coordinator. His role included
+problem selection, research direction and constraints, methodological oversight,
+resource authorization, coordination, and provision of research materials.
+Research direction and methodological oversight describe project-level choices
+and review requirements; they do not imply independent mathematical validation.
+He is not a professional mathematician and has not independently verified the
+mathematical proofs.
+
+OpenAI Codex and Anthropic Claude made substantial contributions to mathematical
+exploration, derivation, proof development and criticism, verification,
+computational experimentation, literature investigation, and manuscript
+development. This was substantive AI-assisted research, not merely copyediting.
+Their respective execution and review capabilities are recorded: historical
+Claude reasoning/code review is not described as independent computational
+execution. Neither system is a human contributor or proposed human author.
+
+No independent human mathematical peer review has occurred. Finite exact checks
+and the polygon paper's partial Lean interfaces do not establish whole-theorem
+formal verification or historical priority. No affiliation, credential,
+endorsement, or human mathematical authorship is invented. Michael's contributor
+role does not imply authorship of the proofs. Exact model versions are stated
+only where supported by retained records.
+
+Project contact: \href{mailto:michael.haislip.research@gmail.com}{michael.haislip.research@gmail.com}
+
+\clearpage
+\bibliographystyle{alpha}
+\bibliography{sources}
+\end{document}

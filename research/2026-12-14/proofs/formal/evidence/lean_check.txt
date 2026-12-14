@@ -1,0 +1,10 @@
+Fresh Lean invocation14 December2026: exit0.
+OddAxis.powerMapFactorization compiled; ordinary axioms as applicable.
+OddAxis.powerMapBranches compiled; ordinary axioms as applicable.
+OddAxis.oddExponentSquareOne compiled; ordinary axioms as applicable.
+OddAxis.antisymmetricInjective compiled; ordinary axioms as applicable.
+OddAxis.compatibilityBranches compiled; ordinary axioms as applicable.
+OddAxis.twoPowerEquationsBranches compiled; ordinary axioms as applicable.
+OddAxis.squareHasEvenValuation compiled; ordinary axioms as applicable.
+OddAxis.oddValuationObstructsSquare compiled; ordinary axioms as applicable.
+Full compiler axiom output was observed in the execution record. The machine-readable receipt records the scope and pinned versions. This text is a summary of that actual run, not a new proof claim.

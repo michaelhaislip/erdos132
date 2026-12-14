@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-14",
+  "exit_code": 0,
+  "lean": "4.24.0",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "source_sha256": "a2a1c4f6d8b73d1fec1492c105b3d64cb8b3a97b13350666cdef95b12e0b5558",
+  "command": "lake env lean <extracted-release>/proofs/formal/Critical.lean",
+  "actual_host": "Windows; cached pinned mathlib tree; fresh compiler invocation; tool session59797",
+  "observed_declarations": [
+    "OddAxis.powerMapFactorization",
+    "OddAxis.powerMapBranches",
+    "OddAxis.oddExponentSquareOne",
+    "OddAxis.antisymmetricInjective",
+    "OddAxis.compatibilityBranches",
+    "OddAxis.twoPowerEquationsBranches",
+    "OddAxis.squareHasEvenValuation",
+    "OddAxis.oddValuationObstructsSquare"
+  ],
+  "observed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "warnings_observed": false,
+  "sorry_observed": false,
+  "scope": "Eight interfaces only; not the cyclotomic instantiations, conductor lemma, external classification or main theorems",
+  "clean_dependency_download": false,
+  "independent_human_review": false
+}

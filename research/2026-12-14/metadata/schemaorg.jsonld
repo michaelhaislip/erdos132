@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Old chord lengths seen from an axis of an odd regular polygon",
+  "abstract": "For an odd regular m-gon, m>=5, a nonvertex point on a symmetry axis matches at most two distinct old chord lengths. Two occur exactly when 3 divides m at r=-(y+y^-1), y in mu_m of order neither1 nor3, with (m-3)/2 such points per axis when3|m and none otherwise. An explicit arithmetic square classification yields sharp new-distance bounds and a restricted distance-multiplicity consequence. The proof specializes an external small-cyclotomic classification; fourteen exact norms and eight partial Lean interfaces support, but do not formally prove, the complete theorem. Priority, the final external-source comparison and independent human review remain unresolved.",
+  "inLanguage": "en",
+  "keywords": [
+    "regular polygons",
+    "distinct distances",
+    "cyclotomic fields",
+    "Erdos problem 132"
+  ],
+  "version": "rc2-review",
+  "creativeWorkStatus": "Independently unreviewed; final approval copy",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "../paper/manuscript.pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/x-tex",
+      "contentUrl": "../paper/manuscript.tex"
+    }
+  ],
+  "description": "Creator, DOI, public URL and operative license deliberately omitted pending approval. Relative artifact paths are local; replace with approved absolute URLs before deployment.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "contributor": {
+    "@type": "Role",
+    "roleName": "Project initiator and coordinator; research direction and methodological oversight, without independent proof verification",
+    "contributor": {
+      "@type": "Person",
+      "name": "Michael Haislip",
+      "email": "michael.haislip.research@gmail.com"
+    }
+  }
+}

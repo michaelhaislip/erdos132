@@ -1,3 +1,14 @@
+## Public research release — 14 December 2026
+
+The approved manuscript, exact evidence, limitations, contributor disclosure
+and license allocation are now available. Start with [PUBLICATION.md](PUBLICATION.md)
+or the [release assets](https://github.com/michaelhaislip/erdos132/releases/tag/research-v1.0.0).
+This is independently unreviewed AI-assisted research; no human proof verification
+or established novelty is claimed. Hexagon submission is pending.
+
+
+---
+
 # Erdős Problem #132
 
 Exploratory code and research notes for [Erdős problem #132](https://www.erdosproblems.com/132).
